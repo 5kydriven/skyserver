@@ -6,24 +6,26 @@ useSeoMeta({
 
 const services = [
   {
-    title: 'Nextcloud',
-    description: 'Files and collaboration',
-    to: 'https://nextcloud.skydriven.xyz',
-  },
-  {
-    title: 'Uptime Kuma',
-    description: 'Service status · protected',
-    to: 'https://uptime.skydriven.xyz',
-  },
-  {
-    title: 'Beszel',
-    description: 'Host metrics · protected',
-    to: 'https://beszel.skydriven.xyz',
-  },
-  {
     title: 'Coolify',
     description: 'Deployment control · protected',
     to: 'https://coolify.skydriven.xyz',
+  },
+  {
+    title: 'Ente',
+    description: 'Photo library',
+    to: 'https://photos.skydriven.xyz',
+  },
+  {
+    title: 'Proxmox',
+    description: 'Virtual machines · Tailscale required away from home',
+    to: 'https://192.168.1.41:8006/',
+    external: true,
+  },
+  {
+    title: 'Pi-hole',
+    description: 'DNS filtering · Tailscale required away from home',
+    to: 'http://192.168.1.65/admin/',
+    external: true,
   },
 ]
 </script>
@@ -67,8 +69,15 @@ const services = [
         />
       </section>
 
+      <p class="mt-4 text-sm text-muted">
+        Away from home, connect to Tailscale before opening Proxmox or Pi-hole.
+        Both also work on the home network. Proxmox may show a certificate warning
+        when opened by its local IP address.
+      </p>
+
       <footer class="mt-8 text-xs text-muted">
-        Public application routes are served through the Cloudflare Tunnel.
+        Public web services use the Cloudflare Tunnel. Proxmox and Pi-hole open
+        directly on the private network and require their own login.
       </footer>
     </UCard>
   </main>

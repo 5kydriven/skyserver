@@ -68,6 +68,31 @@ docker compose -f projects/skyserver/compose.yml up -d --build
 
 The independent repository must be cloned separately when restoring the homelab.
 
+## Private management links
+
+The landing page includes direct links to Proxmox at
+`https://192.168.1.41:8006/` and Pi-hole at `http://192.168.1.65/admin/`.
+Away from home, connect the browsing device to Tailscale first. On the home
+network, the same addresses can be reached locally. No SSH tunnel is needed
+when the Tailscale subnet route works.
+
+These cards are public links, not access controls. Access depends on private
+network reachability, Tailscale policy, and each service's own authentication.
+They do not add a public proxy route or require a Skyserver backend.
+Proxmox may show a certificate warning for its LAN IP; the card does not resolve
+certificate trust.
+
+Verification on 2026-12-30: the development client's Tailscale network map lists
+vpn01 as the primary router for `192.168.1.0/24`, Windows selects Tailscale for
+both destinations, Proxmox returns HTTP 200 with certificate verification
+bypassed for the connectivity check, and Pi-hole redirects to its login page.
+The client was on home Wi-Fi, so access from outside home remains unverified.
+Before declaring remote access ready, use a phone on mobile data with Wi-Fi
+disabled and Tailscale connected, and confirm both login pages load. If either
+fails, have the server agent inspect route approval, client route acceptance,
+tailnet permissions, vpn01 IP forwarding, and relevant firewalls, then propose
+the smallest necessary change for approval.
+
 ## Future admin dashboard
 
 The approved [Cloudflare Access setup](docs/cloudflare-access.md) covers the
